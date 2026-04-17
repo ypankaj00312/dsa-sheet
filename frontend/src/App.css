@@ -1,0 +1,137 @@
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.user-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+button {
+  border: none;
+  background: #1f2937;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login-card,
+.topic-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.login-card {
+  max-width: 420px;
+  margin: 40px auto;
+}
+
+.login-card h2 {
+  margin-bottom: 18px;
+}
+
+.login-card label {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.login-card input {
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+.sheet-container {
+  display: grid;
+  gap: 18px;
+}
+
+.topic-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.chapter-label {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.problem-list {
+  margin-top: 18px;
+  display: grid;
+  gap: 16px;
+}
+
+.problem-row {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+}
+
+.problem-title {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 600;
+}
+
+.problem-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  color: #4b5563;
+}
+
+.problem-meta a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.difficulty {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: white;
+}
+
+.difficulty.easy {
+  background: #16a34a;
+}
+
+.difficulty.medium {
+  background: #f59e0b;
+}
+
+.difficulty.hard {
+  background: #dc2626;
+}
+
+.sheet-note {
+  margin-bottom: 0;
+  color: #374151;
+}
