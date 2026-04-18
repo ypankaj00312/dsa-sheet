@@ -68,10 +68,38 @@ Location: `frontend`
   ```
 
 ## Notes
-- The backend seeds sample topics and problems automatically if the database is empty.
+- The backend seeds sample topics and problems automatically if the database is empty (disabled in production unless `SEED_DB=true`).
 - A default student account is created on first startup:
   - Email: `student@example.com`
   - Password: `Student@123`
 
 ## Deployment
-A deployment process can be implemented on AWS using EC2 / Elastic Beanstalk for the backend and S3 / CloudFront for the frontend.
+### Option A (recommended): single container (AWS App Runner / ECS / Elastic Beanstalk Docker)
+This repo includes a root `Dockerfile` that:
+1) Builds the React frontend
+2) Copies it into the backend under `backend/public`
+3) Serves the SPA from the backend in production
+
+Build & run locally:
+```bash
+docker build -t dsa-sheet .
+docker run -p 5000:5000 --env-file backend/.env dsa-sheet
+```
+
+### Option B: separate deployments (S3/CloudFront + API)
+- Host the frontend on S3/CloudFront.
+- Host the backend on EC2/Elastic Beanstalk/ECS.
+- Set `CORS_ORIGIN` in the backend (comma-separated) to your frontend domain(s).
+
+## Security / secrets
+- `.env` files, AWS credentials folders, and key/cert files are ignored via `.gitignore`.
+- Generate a strong `JWT_SECRET` for production:
+  ```bash
+  node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+  ```
+- If you accidentally committed secrets before, rotate them and remove from Git history.
+- If `node_modules` or `.env` are already tracked in Git, untrack them:
+  ```bash
+  git rm -r --cached frontend/node_modules backend/node_modules
+  git rm --cached frontend/.env backend/.env
+  ```

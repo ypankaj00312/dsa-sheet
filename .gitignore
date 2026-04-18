@@ -1,6 +1,32 @@
 node_modules/
 frontend/node_modules/
 backend/node_modules/
+
+# Env / secrets
 .env
+.env.*
+!**/.env.example
+backend/.env
+frontend/.env
+.aws/
+
+# Certificates / keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Builds
 dist/
 build/
+frontend/build/
+backend/public/
+
+# Logs / OS
+*.log
+.DS_Store
+
+# Local tooling
+.codex
