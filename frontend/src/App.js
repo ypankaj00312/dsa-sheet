@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import Login from './components/Login';
+import Auth from './components/Auth';
 import DsaSheet from './components/DsaSheet';
 import './App.css';
 
@@ -38,7 +38,7 @@ function App() {
         )}
       </header>
       <main>
-        {token ? <DsaSheet token={token} /> : <Login onLogin={handleLogin} />}
+        {token ? <DsaSheet token={token} /> : <Auth onLogin={handleLogin} />}
       </main>
     </div>
   );
