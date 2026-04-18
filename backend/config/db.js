@@ -1,8 +1,9 @@
 const mongoose = require('mongoose');
+const { getMongoUri } = require('./env');
 
 const connectDB = async () => {
   try {
-    const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/dsa_sheet';
+    const uri = getMongoUri();
     await mongoose.connect(uri, {
       useNewUrlParser: true,
       useUnifiedTopology: true,

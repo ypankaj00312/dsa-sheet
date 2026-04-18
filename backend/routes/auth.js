@@ -2,6 +2,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { getJwtSecret } = require('../config/env');
 const router = express.Router();
 
 // Email validation regex
@@ -39,7 +40,7 @@ router.post('/register', async (req, res) => {
     await user.save();
 
     const payload = { user: { id: user.id } };
-    const token = jwt.sign(payload, process.env.JWT_SECRET || 'dsa-secret', { expiresIn: '8h' });
+    const token = jwt.sign(payload, getJwtSecret(), { expiresIn: '8h' });
     res.json({ token, user: { id: user.id, name: user.name, email: user.email } });
   } catch (error) {
     console.error(error.message);
@@ -70,7 +71,7 @@ router.post('/login', async (req, res) => {
     if (!isMatch) return res.status(400).json({ message: 'Invalid credentials' });
 
     const payload = { user: { id: user.id } };
-    const token = jwt.sign(payload, process.env.JWT_SECRET || 'dsa-secret', { expiresIn: '8h' });
+    const token = jwt.sign(payload, getJwtSecret(), { expiresIn: '8h' });
     res.json({ token, user: { id: user.id, name: user.name, email: user.email } });
   } catch (error) {
     console.error(error.message);
